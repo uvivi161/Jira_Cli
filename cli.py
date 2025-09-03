@@ -10,7 +10,6 @@ def load_credentials_from_file():
             with open(file_path, "r", encoding="utf-8") as f:
                 creds = json.load(f)
 
-            # ניקוי הטוקן מכל whitespace בעייתי
             api_token = creds.get("api_token", "").replace("\r", "").replace("\n", "").strip()
             base_url = creds.get("base_url", "").strip()
             email = creds.get("email", "").strip()
@@ -42,7 +41,7 @@ def menu():
             success = authenticate(base_url, email, api_token)
             if not success:
                 print("Failed to authenticate. Check your credentials.")
-                continue  # או בקשה להכניס שוב
+                continue
         elif choice == "2":
             issue_key = input("Enter issue key: ")
             get_issue(issue_key)
